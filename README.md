@@ -4,66 +4,15 @@ Aplicativo local para Windows que monta vídeos longos para o YouTube (16:9, MP4
 
 O vídeo final fica em `saida/`. Não há marca d'água.
 
-## O que você precisa
+## Como abrir
 
-- Windows 10 ou 11
-- Python 3.10 ou superior
-- FFmpeg (os programas `ffmpeg` e `ffprobe`)
+Dê um duplo clique em `Montador.exe`.
 
-## 1. Instalar o Python
+Não precisa instalar Python nem FFmpeg antes. Na primeira vez, o próprio executável baixa o que faltar e abre o aplicativo no navegador. Nas próximas vezes, ele abre direto.
 
-1. Abra [https://www.python.org/downloads/](https://www.python.org/downloads/).
-2. Baixe o instalador do Python 3.10 ou mais novo.
-3. Na primeira tela da instalação, marque **Add python.exe to PATH**.
-4. Conclua a instalação.
+Para encerrar, clique em **Encerrar** na janela do Montador.
 
-Para conferir, abra o Prompt de Comando e digite:
-
-```bat
-python --version
-```
-
-Deve aparecer algo como `Python 3.12.x`.
-
-## 2. Instalar o FFmpeg
-
-O jeito mais simples no Windows é pelo `winget`:
-
-1. Abra o Prompt de Comando.
-2. Execute:
-
-```bat
-winget install --id Gyan.FFmpeg -e
-```
-
-3. Feche e abra de novo o Prompt de Comando.
-4. Confira:
-
-```bat
-ffmpeg -version
-ffprobe -version
-```
-
-Se os dois comandos mostrarem a versão, está pronto.
-
-### Se o `winget` não funcionar
-
-1. Baixe o FFmpeg em [https://www.gyan.dev/ffmpeg/builds/](https://www.gyan.dev/ffmpeg/builds/) (pacote **release full**).
-2. Extraia o ZIP, por exemplo para `C:\ffmpeg`.
-3. Adicione a pasta `C:\ffmpeg\bin` ao PATH do Windows:
-   - Pesquise **Variáveis de ambiente** no menu Iniciar.
-   - Em **Path**, clique em Editar e adicione `C:\ffmpeg\bin`.
-4. Feche e abra o Prompt de Comando e teste `ffmpeg -version`.
-
-## 3. Abrir o aplicativo
-
-Dê um duplo clique em `iniciar.bat`.
-
-Na primeira vez, o script instala o Streamlit (a interface web). Depois o navegador abre sozinho.
-
-Para encerrar, feche a janela preta do `iniciar.bat` ou pressione `Ctrl+C`.
-
-## 4. Onde colocar os vídeos de fundo
+## Onde colocar os vídeos de fundo
 
 Coloque os clipes de paisagem na pasta:
 
@@ -77,7 +26,7 @@ Você também pode informar outro caminho na tela do aplicativo, por exemplo `D:
 
 Se a pasta estiver vazia ou não existir, o aplicativo mostra um aviso e continua aberto.
 
-## 5. Como gerar um vídeo
+## Como gerar um vídeo
 
 1. Envie o áudio da ativação (`.ogg`, `.mp3`, `.wav` ou `.m4a`). A duração aparece na tela. O envio aceita arquivos de até 1 GB.
 2. Confira a pasta dos fundos e clique em **Ver fundos disponíveis**.
@@ -110,7 +59,7 @@ A duração final é a duração do áudio. Se a intro ou a tela final estiverem
 | `fundos\` | Coloque aqui os vídeos de paisagem |
 | `saida\` | Vídeos gerados |
 | `cache\` | Clipes já normalizados |
-| `iniciar.bat` | Abre o aplicativo com duplo clique |
+| `Montador.exe` | Abre o aplicativo com duplo clique |
 
 ## Teste rápido
 
@@ -124,11 +73,11 @@ O teste cria 3 clipes sintéticos, gera um vídeo de 30 segundos e confere trans
 
 ## Problemas comuns
 
-**O `iniciar.bat` diz que o FFmpeg não foi encontrado.**  
-Instale o FFmpeg, feche a janela e abra o `iniciar.bat` de novo. O PATH só vale para janelas abertas depois da instalação.
+**O `Montador.exe` não abre.**  
+Confira se o Windows não bloqueou o arquivo. Clique com o botão direito, abra Propriedades e, se aparecer, marque Desbloquear.
 
-**O `iniciar.bat` diz que o Python não foi encontrado.**  
-Reinstale o Python marcando **Add python.exe to PATH**.
+**A primeira abertura demora.**  
+É normal: o executável baixa o Python, o FFmpeg e os componentes do aplicativo. Depois disso, a abertura fica rápida.
 
 **A geração está lenta na primeira vez.**  
 É normal: cada clipe de fundo é convertido uma vez e salvo em `cache\`. Nas próximas vezes, o mesmo clipe é reaproveitado. Se o computador tiver placa NVIDIA compatível, o aplicativo usa essa aceleração automaticamente.

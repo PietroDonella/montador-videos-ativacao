@@ -132,6 +132,10 @@ def main() -> None:
     st.caption(
         "Junta o áudio da ativação com clipes de paisagem e gera um vídeo 16:9 pronto para o YouTube."
     )
+    st.info(
+        "Como usar: 1) envie o áudio  2) coloque os vídeos de paisagem na pasta fundos  "
+        "3) clique em Gerar vídeo. Na primeira vez, a preparação dos clipes pode demorar um pouco."
+    )
 
     ok, detail = ffmpeg_available()
     if not ok:
