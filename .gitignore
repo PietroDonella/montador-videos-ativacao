@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+temp/
+cache/*
+!cache/.gitkeep
+saida/*
+!saida/.gitkeep
+fundos/*
+!fundos/COLOQUE_OS_VIDEOS_AQUI.txt
+.streamlit/secrets.toml

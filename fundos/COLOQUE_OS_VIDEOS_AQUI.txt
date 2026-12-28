@@ -1,0 +1,5 @@
+Coloque nesta pasta os clipes de paisagem, floresta ou natureza.
+
+Formatos aceitos: .mp4, .mov, .mkv, .webm
+
+Depois abra o aplicativo com iniciar.bat e clique em "Ver fundos disponíveis".
